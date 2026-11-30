@@ -1,11 +1,9 @@
 package org.lwjgl;
 
+import org.lwjgl.sdl.SDLClipboard;
 import org.lwjgl.sdl.SDLMessageBox;
 import org.lwjgl.sdl.SDLMisc;
 import org.lwjgl.system.Pointer;
-
-import java.awt.Toolkit;
-import java.awt.datatransfer.DataFlavor;
 
 /** LWJGL 2 system helpers backed by Java and SDL. */
 public class Sys {
@@ -40,15 +38,9 @@ public class Sys {
         return SDLMisc.SDL_OpenURL(url);
     }
 
-    /** Returns the clipboard text, or null when the clipboard is unavailable. */
+    /** Returns the clipboard text, or null when the clipboard holds none. */
     public static String getClipboard() {
-        try {
-            Object contents = Toolkit.getDefaultToolkit().getSystemClipboard().getData(DataFlavor.stringFlavor);
-            return contents instanceof String text ? text : null;
-        } catch (Exception e) {
-            // The clipboard is unavailable or the JVM is headless
-            return null;
-        }
+        return SDLClipboard.SDL_HasClipboardText() ? SDLClipboard.SDL_GetClipboardText() : null;
     }
 
     protected Sys() { }
